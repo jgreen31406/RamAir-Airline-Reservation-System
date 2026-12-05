@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | RamAir</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RamAir</div>
+    <a href="/index.html">Home</a>
+    <a id="myBookingsLink" href="/my-bookings.html" hidden>My Bookings</a>
+    <a id="adminLink" href="/admin.html" hidden>Admin</a>
+    <span id="userLabel" hidden></span>
+    <a id="loginLink" href="/login.html">Login</a>
+    <a id="registerLink" href="/register.html">Register</a>
+    <button id="logoutBtn" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+
+<main class="container">
+  <div class="card" style="max-width:640px;margin:auto">
+    <h1>Create Account</h1>
+    <div id="message" hidden></div>
+    <form id="registerForm">
+      <div class="grid grid-2">
+        <div><label>First name</label><input name="firstName" required maxlength="50"></div>
+        <div><label>Last name</label><input name="lastName" required maxlength="50"></div>
+      </div>
+      <label>Email</label><input name="email" type="email" required>
+      <label>Password</label><input name="password" type="password" minlength="8" required>
+      <label>Confirm password</label><input name="confirmPassword" type="password" minlength="8" required>
+      <div class="actions"><button type="submit">Create Account</button></div>
+    </form>
+  </div>
+</main>
+
+<footer>RamAir Airline Reservation System • Academic Project • Simulated data only</footer>
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

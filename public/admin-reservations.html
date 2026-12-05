@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Reservations | RamAir</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RamAir</div>
+    <a href="/index.html">Home</a>
+    <a id="myBookingsLink" href="/my-bookings.html" hidden>My Bookings</a>
+    <a id="adminLink" href="/admin.html" hidden>Admin</a>
+    <span id="userLabel" hidden></span>
+    <a id="loginLink" href="/login.html">Login</a>
+    <a id="registerLink" href="/register.html">Register</a>
+    <button id="logoutBtn" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+
+<main class="container">
+  <h1>Customer Reservations</h1>
+  <div id="message" hidden></div>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Reference</th><th>Customer</th><th>Flight</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+      <tbody id="reservationRows"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>RamAir Airline Reservation System • Academic Project • Simulated data only</footer>
+<script src="/js/common.js"></script>
+<script src="/js/admin-reservations.js"></script>
+</body>
+</html>

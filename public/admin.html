@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | RamAir</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RamAir</div>
+    <a href="/index.html">Home</a>
+    <a id="myBookingsLink" href="/my-bookings.html" hidden>My Bookings</a>
+    <a id="adminLink" href="/admin.html" hidden>Admin</a>
+    <span id="userLabel" hidden></span>
+    <a id="loginLink" href="/login.html">Login</a>
+    <a id="registerLink" href="/register.html">Register</a>
+    <button id="logoutBtn" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+
+<main class="container">
+  <h1>Administrator Dashboard</h1>
+  <div id="message" hidden></div>
+  <div id="summary" class="grid grid-4"></div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Airports</h3><p>Add and review airport records.</p><a class="button" href="/admin-airports.html">Manage Airports</a></div>
+    <div class="card"><h3>Aircraft</h3><p>Add aircraft and automatically create seat records.</p><a class="button" href="/admin-aircraft.html">Manage Aircraft</a></div>
+    <div class="card"><h3>Flights</h3><p>Create reusable flight numbers and dated departures.</p><a class="button" href="/admin-flights.html">Manage Flights</a></div>
+    <div class="card"><h3>Reservations</h3><p>Review customer reservation records.</p><a class="button" href="/admin-reservations.html">View Reservations</a></div>
+  </div>
+</main>
+
+<footer>RamAir Airline Reservation System • Academic Project • Simulated data only</footer>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

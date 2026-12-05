@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | RamAir</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RamAir</div>
+    <a href="/index.html">Home</a>
+    <a id="myBookingsLink" href="/my-bookings.html" hidden>My Bookings</a>
+    <a id="adminLink" href="/admin.html" hidden>Admin</a>
+    <span id="userLabel" hidden></span>
+    <a id="loginLink" href="/login.html">Login</a>
+    <a id="registerLink" href="/register.html">Register</a>
+    <button id="logoutBtn" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+
+<section class="hero">
+  <h1>Book simple. Fly RamAir.</h1>
+  <p>Search fictional flights, choose a seat, and manage your reservation through a simple academic airline reservation system.</p>
+</section>
+<main class="container">
+  <div id="message" hidden></div>
+  <div class="card">
+    <h2>Search Flights</h2>
+    <form id="searchForm">
+      <div class="grid grid-3">
+        <div><label for="origin">From</label><select id="origin" required><option value="">Choose airport</option></select></div>
+        <div><label for="destination">To</label><select id="destination" required><option value="">Choose airport</option></select></div>
+        <div><label for="date">Travel date</label><input id="date" type="date" required></div>
+      </div>
+      <div class="actions"><button class="gold" type="submit">Search Flights</button></div>
+    </form>
+  </div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Search</h3><p>Find scheduled flights by origin, destination, and date.</p></div>
+    <div class="card"><h3>Reserve</h3><p>Add one or more fictional passengers and choose available seats.</p></div>
+    <div class="card"><h3>Manage</h3><p>Retrieve reservations and cancel confirmed bookings.</p></div>
+  </div>
+</main>
+
+<footer>RamAir Airline Reservation System • Academic Project • Simulated data only</footer>
+<script src="/js/common.js"></script>
+<script src="/js/search.js"></script>
+</body>
+</html>

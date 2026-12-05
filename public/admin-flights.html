@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Flights | RamAir</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RamAir</div>
+    <a href="/index.html">Home</a>
+    <a id="myBookingsLink" href="/my-bookings.html" hidden>My Bookings</a>
+    <a id="adminLink" href="/admin.html" hidden>Admin</a>
+    <span id="userLabel" hidden></span>
+    <a id="loginLink" href="/login.html">Login</a>
+    <a id="registerLink" href="/register.html">Register</a>
+    <button id="logoutBtn" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+
+<main class="container">
+  <h1>Manage Flights</h1>
+  <div id="message" hidden></div>
+  <div class="card">
+    <form id="flightForm">
+      <div class="grid grid-2">
+        <div><label>Flight number</label><input name="flightNumber" placeholder="RA505" required></div>
+        <div><label>Aircraft</label><select id="aircraftId" name="aircraftId" required><option value="">Choose aircraft</option></select></div>
+        <div><label>Origin</label><select id="originAirportId" name="originAirportId" required><option value="">Choose airport</option></select></div>
+        <div><label>Destination</label><select id="destinationAirportId" name="destinationAirportId" required><option value="">Choose airport</option></select></div>
+        <div><label>Departure date</label><input name="departureDate" type="date" required></div>
+        <div><label>Departure time</label><input name="departureTime" type="time" required></div>
+        <div><label>Arrival time</label><input name="arrivalTime" type="time" required></div>
+        <div><label>Fare</label><input name="fare" type="number" min="1" step="0.01" required></div>
+      </div>
+      <div class="actions"><button type="submit">Create Flight Instance</button></div>
+    </form>
+  </div>
+</main>
+
+<footer>RamAir Airline Reservation System • Academic Project • Simulated data only</footer>
+<script src="/js/common.js"></script>
+<script src="/js/admin-flights.js"></script>
+</body>
+</html>

@@ -87,10 +87,10 @@ After running the create-admin command:
 
 ## Sample Searches
 The seed data includes:
-- ABY → ATL on 2026-11-30 or 2026-12-01
-- ATL → MCO on 2026-11-30 or 2026-12-01
-- ATL → CLT on 2026-12-01
-- ATL → DFW on 2026-12-01
+- ABY → ATL on 2026-12-05 or 2026-12-06
+- ATL → MCO on 2026-12-05 or 2026-12-06
+- ATL → CLT on 2026-12-06
+- ATL → DFW on 2026-12-06
 
 ## Browser-Only Interface Preview
 Open `preview.html` directly in a browser to see a static example of the design.

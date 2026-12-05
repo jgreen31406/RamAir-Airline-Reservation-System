@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Flight | RamAir</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RamAir</div>
+    <a href="/index.html">Home</a>
+    <a id="myBookingsLink" href="/my-bookings.html" hidden>My Bookings</a>
+    <a id="adminLink" href="/admin.html" hidden>Admin</a>
+    <span id="userLabel" hidden></span>
+    <a id="loginLink" href="/login.html">Login</a>
+    <a id="registerLink" href="/register.html">Register</a>
+    <button id="logoutBtn" type="button" hidden>Logout</button>
+  </nav>
+</header>
+
+
+<main class="container">
+  <h1>Complete Reservation</h1>
+  <div id="message" hidden></div>
+  <div class="card"><div id="flightSummary"></div></div>
+  <form id="bookingForm">
+    <div id="passengers"></div>
+    <div class="actions">
+      <button id="addPassenger" type="button">Add Passenger</button>
+      <button id="removePassenger" type="button">Remove Passenger</button>
+    </div>
+    <div class="card">
+      <h3>Simulated Payment</h3>
+      <label>Payment method</label>
+      <select id="paymentMethod">
+        <option>Simulated Card</option>
+        <option>Simulated Campus Account</option>
+      </select>
+      <p><strong>Total Fare:</strong> <span id="totalFare">$0.00</span></p>
+      <div class="notice">No real card or bank information is collected.</div>
+      <button class="gold" type="submit">Confirm Reservation</button>
+    </div>
+  </form>
+</main>
+
+<footer>RamAir Airline Reservation System • Academic Project • Simulated data only</footer>
+<script src="/js/common.js"></script>
+<script src="/js/booking.js"></script>
+</body>
+</html>

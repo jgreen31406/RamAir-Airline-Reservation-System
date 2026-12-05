@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RamAir Interface Preview</title>
+<link rel="stylesheet" href="public/css/styles.css">
+<style>
+.preview-shell{width:min(1100px,calc(100% - 2rem));margin:2rem auto}
+.demo-flight{display:grid;grid-template-columns:1fr 2fr 1fr;gap:1rem}
+</style>
+</head>
+<body>
+<div class="preview-banner">INTERFACE PREVIEW ONLY — this file does not prove that Node.js or MySQL is running.</div>
+<header><nav class="nav"><div class="brand">RamAir</div><a href="#">Home</a><a href="#">My Bookings</a><a href="#">Login</a></nav></header>
+<section class="hero"><h1>Book simple. Fly RamAir.</h1><p>Static preview of the project interface.</p></section>
+<main class="preview-shell">
+<div class="card">
+<h2>Search Flights</h2>
+<div class="grid grid-3">
+<div><label>From</label><select><option>ABY - Albany</option></select></div>
+<div><label>To</label><select><option>ATL - Atlanta</option></select></div>
+<div><label>Travel date</label><input type="date" value="2026-12-01"></div>
+</div>
+<div class="actions"><button class="gold" type="button">Search Flights</button></div>
+</div>
+<div class="card demo-flight">
+<div><div class="big-code">RA101</div><div class="muted">Embraer E175</div></div>
+<div><strong>ABY 08:30 → ATL 09:20</strong><div class="muted">Albany to Atlanta</div></div>
+<div><strong>$79.00</strong><div class="muted">12 seats</div></div>
+</div>
+<div class="card">
+<h2>Example Booking</h2>
+<div class="grid grid-2">
+<div><label>Passenger</label><input value="Demo Customer"></div>
+<div><label>Seat</label><select><option>1A</option></select></div>
+</div>
+<p><strong>Simulated Total:</strong> $79.00</p>
+<button type="button">Confirm Reservation</button>
+</div>
+</main>
+<footer>RamAir Airline Reservation System • Static interface preview</footer>
+</body>
+</html>
