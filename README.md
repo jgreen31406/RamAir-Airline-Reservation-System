@@ -81,9 +81,14 @@ Then visit `http://localhost:3000`.
 Use the Register page to create a fictional customer account.
 
 ## Administrator Account
-After running the create-admin command:
+For the deployed course demo, database initialization creates a demo administrator account automatically.
 - Email: `admin@ramair.test`
 - Password: `Admin123!`
+
+For local setup, the same account can also be created with:
+```bash
+npm run create-admin -- admin@ramair.test Admin123!
+```
 
 ## Sample Searches
 The seed data includes:
@@ -111,25 +116,46 @@ The project includes:
 ## Project Scope
 A booking contains one dated flight instance and may contain multiple passengers. Payments are simulated. No real passenger or financial data should be entered.
 
-## Alpha / Beta / Production
-The course requires three genuine development cycles and Git tags:
-```bash
-git tag alpha
-git tag beta
-git tag production
-```
+## Architecture
+The browser interface uses HTML, CSS, and JavaScript in `public/`. Client requests are handled by the Node.js/Express application in `server.js`. The server uses parameterized queries through `mysql2` to read and update the MySQL database. Authentication and administrator authorization are enforced on server routes.
 
-Do not claim the tags or development evidence until the versions actually exist and are tested. See `docs/Version_Plan.md`.
+## Prerequisites
+- Node.js 20 or newer
+- npm
+- MySQL 8.x
+- A browser
 
-## Evidence You Still Need to Collect
-The source code alone does not prove successful execution. Collect real:
-- screenshots of the running application
-- screenshots or queries showing MySQL records
-- Alpha, Beta, and Production evidence
-- Codex CLI prompts, errors, corrections, and tests
-- results from three actual user evaluation sessions
-- GitHub commits/tags
-- YouTube demonstration link
+## Live Demo
+Course demo: https://ramair-production.up.railway.app
+
+Health check: https://ramair-production.up.railway.app/api/health
+
+## Version History
+- **Alpha:** initial complete RamAir application with customer search, registration/login, booking, seat assignment, cancellation, administrator pages, and MySQL schema.
+- **Beta:** Railway/MySQL deployment compatibility fixes, including MySQL 8 authentication support and use of the provisioned Railway database.
+- **Production:** pinned MySQL client compatibility, automatic demo administrator initialization, successful Railway deployment, live MySQL health check, customer booking/cancellation verification, administrator verification, and three-user evaluation.
+
+The repository commit history preserves the actual development and deployment fixes that occurred.
+
+## Screenshots and Test Evidence
+Screenshots from the running application were collected for the course submission, including:
+- live homepage
+- `/api/health` showing the database connected
+- confirmed customer booking
+- cancelled customer booking
+- administrator dashboard
+- administrator reservation list
+
+## Known Limitations
+- One dated flight instance per booking; connecting itineraries are not implemented.
+- Payment processing is simulated only.
+- Demo flight inventory is limited.
+- No formal identity-verification step is included beyond account login.
+- User feedback noted that some navigation buttons can lead to the same destination and that some text could be larger.
+- This is an academic system and is not intended for commercial airline operations.
+
+## Remaining Submission Item
+- Add the YouTube presentation URL to `Links.txt` and the resume after the video is uploaded.
 
 ## Railway Deployment (No Local Node/MySQL Required)
 
@@ -151,10 +177,4 @@ Railway can host both the Node.js service and MySQL database.
 
 The app's start script runs `init-db.js` before `server.js`, so the required tables and demo flight data are created automatically on an empty database.
 
-After the first deployment, create the demo admin account from the Railway service shell with:
-
-```bash
-npm run create-admin -- admin@ramair.test Admin123!
-```
-
-Do not expose the MySQL service publicly just to run the website; the Node.js service can connect to it privately inside the Railway project.
+The deployed version initializes the demo administrator automatically. Do not expose the MySQL service publicly just to run the website; the Node.js service connects to it inside the Railway project.
