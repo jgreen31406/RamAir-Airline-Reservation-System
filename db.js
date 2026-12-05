@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || "",
   database: process.env.DB_NAME || process.env.MYSQLDATABASE || "ramair",
   waitForConnections: true,
+  allowPublicKeyRetrieval: true,
   connectionLimit: 10,
   queueLimit: 0
 });
