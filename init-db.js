@@ -7,7 +7,8 @@ const config = {
   user: process.env.DB_USER || process.env.MYSQLUSER || "root",
   password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || "",
   database: process.env.DB_NAME || process.env.MYSQLDATABASE || "ramair",
-  multipleStatements: true
+  multipleStatements: true,
+  allowPublicKeyRetrieval: true
 };
 
 async function init() {
@@ -19,7 +20,8 @@ async function init() {
     port: config.port,
     user: config.user,
     password: config.password,
-    multipleStatements: true
+    multipleStatements: true,
+    allowPublicKeyRetrieval: true
   });
 
   await base.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\``);
