@@ -1,4 +1,5 @@
 const mysql = require("mysql2/promise");
+const bcrypt = require("bcryptjs");
 require("dotenv").config();
 
 const config = {
@@ -196,6 +197,18 @@ async function init() {
     `);
   }
 
+  const adminEmail = (process.env.ADMIN_EMAIL || "admin@ramair.test").toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || "Admin123!";
+  const adminHash = await bcrypt.hash(adminPassword, 10);
+
+  await conn.execute(
+    `INSERT INTO users (first_name, last_name, email, password_hash, role)
+     VALUES ('Demo', 'Admin', ?, ?, 'admin')
+     ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash), role='admin'`,
+    [adminEmail, adminHash]
+  );
+
+  console.log(`Demo admin ready: ${adminEmail}`);
   await conn.end();
   console.log("Database initialized.");
 }
