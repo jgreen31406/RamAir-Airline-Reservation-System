@@ -12,21 +12,8 @@ const config = {
 };
 
 async function init() {
-  const dbName = config.database;
-
-  // First connection without database so local setup can create it if needed.
-  const base = await mysql.createConnection({
-    host: config.host,
-    port: config.port,
-    user: config.user,
-    password: config.password,
-    multipleStatements: true,
-    allowPublicKeyRetrieval: true
-  });
-
-  await base.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\``);
-  await base.end();
-
+  // Railway already provisions the database named by MYSQLDATABASE.
+  // Connect directly to that existing database and create only the project tables.
   const conn = await mysql.createConnection(config);
 
   await conn.query(`
