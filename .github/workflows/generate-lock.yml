@@ -1,4 +1,4 @@
-name: Generate package lock
+name: Export final RamAir source
 
 on:
   push:
@@ -6,10 +6,10 @@ on:
       - ".github/workflows/generate-lock.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  generate-lock:
+  export-source:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,15 +20,15 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate package-lock.json
+      - name: Verify package lock
         run: npm install --package-lock-only --ignore-scripts
 
-      - name: Commit package-lock.json
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Add package lock"
-            git push
-          fi
+      - name: Upload current source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ramair-current-source
+          path: |
+            .
+            !.git/**
+            !node_modules/**
+          include-hidden-files: true
